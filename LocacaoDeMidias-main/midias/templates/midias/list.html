@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<header>
+    <h2>Mídias<span class="cursor">_</span></h2>
+</header>
+
+<p><a href="{% url 'criar_midias' %}">Cadastrar nova mídia</a></p>
+
+<table class="tabela">
+    <tr>
+        <th>Título</th>
+        <th>Ano de Lançamento</th>
+        <th>Gênero</th>
+        <th>Código de Barras</th>
+        <th>Duração</th>
+        <th>Ator Principal</th>
+        <th>Ator Coadjuvante</th>
+        <th>Classificação Etária</th>
+        <th>Tipo</th>
+        <th>Classificação Interna</th>
+        <th>Ações</th>
+    </tr>
+
+    {% for m in midias %}
+    <tr>
+        <td>{{ m.titulo }}</td>
+        <td>{{ m.ano_lancamento }}</td>
+        <td>{{ m.genero }}</td>
+        <td>{{ m.codigo_barras }}</td>
+        <td>{{ m.duracao_em_minutos }}</td>
+        <td>{{ m.ator_principal }}</td>
+        <td>{{ m.ator_coadjuvante }}</td>
+        <td>{{ m.classificacao_etaria }}</td>
+        <td>{{ m.tipo }}</td>
+        <td>{{ m.classificacao_interna }}</td>
+        <td>
+            <a href="{% url 'atualizar_midias' m.id %}" class="btn-editar">Editar</a> |
+            <a href="{% url 'excluir_midias' m.id %}" class="btn-excluir">Excluir</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<header><p><a href="{% url 'base' %}">Voltar</a> </p></header>
+
+{% endblock %}

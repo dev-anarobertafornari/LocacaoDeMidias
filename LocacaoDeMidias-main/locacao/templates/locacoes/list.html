@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<header>
+    <h2>Locações<span class="cursor">_</span></h2>
+</header>
+
+<p><a href="{% url 'locacao_criar' %}">Nova locação</a></p>
+
+<table class="tabela">
+    <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Início</th>
+        <th>Fim</th>
+        <th>Status</th>
+    </tr>
+
+    {% for loc in locacoes %}
+    <tr>
+        <td>{{ loc.id }}</td>
+        <td>{{ loc.cliente }}</td>
+        <td>{{ loc.data_inicio }}</td>
+        <td>{{ loc.data_fim }}</td>
+        <td>
+                    {% if loc.cancelada %}
+                        <span class="badge bg-excluir">Cancelada</span>
+                    {% else %}
+                        <span class="badge bg-success">Ativa</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if not loc.cancelada %}
+                        <a href="{% url 'locacao_cancelar' pk=loc.pk %}" class="btn btn-cancelar">
+                            Cancelar
+                        </a>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+    </tr>
+    {% endfor %}
+</table>
+<header><p><a href="{% url 'base' %}">Voltar</a> </p></header>
+
+{% endblock %}

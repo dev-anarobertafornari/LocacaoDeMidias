@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Locação de Mídias{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+    {% block content %}
+    <header>
+    <h1>Locação de Mídias<span class="cursor">_</span></h1>
+    </header>
+    <main class="main-menu">
+    <a href="{% url 'listagem_midias' %}">Mídias</a>
+    <a href="{% url 'listagem_atores' %}">Atores</a>
+    <a href="{% url 'listagem_exemplar' %}">Exemplar</a>
+    <a href="{% url 'locacao_listagem' %}">Locação</a>
+    </main>
+    {% endblock %}
+</body>
+</html>

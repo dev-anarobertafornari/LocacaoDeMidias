@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<header>
+    <h2>Exemplares<span class="cursor">_</span></h2>
+</header>
+
+<p>
+    <a href="{% url 'criar_exemplar' %}">Novo Exemplar</a> |
+    <a href="{% url 'criar_varios' %}">Criar Vários Exemplares</a>
+</p>
+
+<table class="tabela">
+    <tr>
+        <th>Código</th>
+        <th>Mídia</th>
+        <th>Disponível</th>
+        <th>Ações</th>
+    </tr>
+    {% for e in exemplares %}
+    <tr>
+        <td>{{ e.codigo_interno }}</td>
+        <td>{{ e.midia.titulo }}</td>
+        <td>
+            {% if e.disponivel %}
+            <span>Sim</span>
+            {% else %}
+            <span>Não</span>
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'atualizar_exemplar' e.codigo_interno %}" class="btn-editar">Editar</a>
+            <a href="{% url 'excluir_exemplar' e.codigo_interno %}" class="btn-excluir">Excluir</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<header><p><a href="{% url 'base' %}">Voltar</a> </p></header>
+
+{% endblock %}

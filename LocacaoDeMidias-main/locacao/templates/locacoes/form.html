@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<header><h2>Nova locação<span class="cursor">_</span></h2></header>
+
+<div class="formulario">
+    <form id="formNovaLocacao" method="POST">
+        {% csrf_token %}
+
+        <!-- Cliente -->
+        <label>Cliente:</label>
+        <select name="cliente" id="selectCliente">
+            {% for c in clientes %}
+            <option value="{{ c.id }}">{{ c.nome }} {{ c.sobrenome }}</option>
+            {% endfor %}
+        </select>
+
+        <!-- Datas -->
+        <label>Data início:</label>
+        <input type="date" name="data_inicio">
+
+        <label>Data fim:</label>
+        <input type="date" name="data_fim">
+
+        <hr>
+
+        <!-- Itens da locação -->
+        <h3>Itens da locação</h3>
+
+        <div class="botoes-lado">
+            <select id="selectMidia">
+                {% for ex in exemplares %}
+                <option value="{{ ex.codigo_interno }}"
+                        data-valor="{{ ex.midia.classificacao_interna.valor_aluguel }}"
+                        data-titulo="{{ ex.midia.titulo }}">
+                    {{ ex.midia.titulo }} (Exemplar {{ ex.codigo_interno }})
+                </option>
+                {% endfor %}
+            </select>
+
+            <input type="number" id="txtQuantidade" placeholder="Quantidade">
+        </div>
+
+        <div class="botoes-lado">
+            <button type="button" id="btnInserir" class="btn-confirmar">Inserir</button>
+            <button type="button" id="btnRemover" class="btn-cancelar">Remover</button>
+            <button type="button" id="btnLimpar" class="btn-cancelar">Limpar</button>
+        </div>
+
+        <select id="selectItensLocacao" size="5" multiple></select>
+
+        <div id="divTotal">Total: R$ 0,00</div>
+
+        <input type="hidden" name="itens" id="hiddenItensLocacao">
+
+        <br><br>
+        <button type="submit" class="btn-confirmar">Salvar</button>
+    </form>
+</div>
+
+<script src="{% static 'js/listagem.js' %}"></script>
+<script src="{% static 'js/novo.js' %}"></script>
+
+<header><p><a href="{% url 'base' %}">Voltar</a> </p></header>
+{% endblock %}

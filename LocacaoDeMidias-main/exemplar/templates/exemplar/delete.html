@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<header><h2>Tem certeza que deseja excluir o exemplar {{ exemplar.codigo_interno }}?</h2></header>
+
+<form method="POST" class="botoes-lado">
+    {% csrf_token %}
+    <button type="submit" class="btn-confirmar">Confimar</button>
+    <a href="{% url 'listagem_exemplar' %}" class="btn-cancelar">Cancelar</a>
+</form>
+{% endblock %}

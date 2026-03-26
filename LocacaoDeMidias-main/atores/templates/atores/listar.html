@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<header>
+    <h2>Listagem de Atores<span class="cursor">_</span></h2>
+</header>
+
+<p><a href="{% url 'criar_atores' %}">Novo Ator</a></p>
+
+<table class="tabela">
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Estreia</th>
+        <th>Ações</th>
+    </tr>
+
+    {% for ator in atores %}
+    <tr>
+        <td>{{ ator.id }}</td>
+        <td>{{ ator.nome }} {{ ator.sobrenome }}</td>
+        <td>{{ ator.data_estreia }}</td>
+        <td>
+            <a href="{% url 'atualizar_atores' ator.id %}" class="btn-editar">Editar</a>
+            <a href="{% url 'excluir_atores' ator.id %}" class="btn-excluir">Excluir</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<header><p><a href="{% url 'base' %}">Voltar</a> </p></header>
+
+{% endblock %}

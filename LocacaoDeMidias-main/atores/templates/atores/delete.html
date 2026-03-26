@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<header><h2>Tem certeza que deseja excluir o ator: {{ ator.nome }} {{ ator.sobrenome }}?</h2></header>
+
+<form method="POST" class="botoes-lado">
+    {% csrf_token %}
+    <button type="submit" class="btn-confirmar">Confirmar</button>
+    <a href="{% url 'listagem_atores' %}" class="btn-cancelar">Cancelar</a>
+</form>
+{% endblock %}

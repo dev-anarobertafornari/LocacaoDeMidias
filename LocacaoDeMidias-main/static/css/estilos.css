@@ -1,0 +1,205 @@
+body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #000000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+header {
+    background-color: #ffffff;
+    border-bottom: 2px solid #000000;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 28px;
+    color: #000000;
+    text-shadow: 0 0 10px #000000;
+    margin: 0;
+}
+
+a {
+    color: #000000;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #000000;
+}
+
+.main-menu a, p a {
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px solid #000000;
+    text-decoration: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 22px;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 20px 60px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px #000000;
+    transition: all 0.2s ease-in-out;
+    width: 320px;
+    text-align: center;
+    display: block;
+    margin: 20px auto;
+}
+
+.main-menu a:hover, p a:hover {
+    background-color: #333232;
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #000000;
+}
+
+.tabela {
+    border-collapse: collapse;
+    width: 80%;
+    margin: 30px auto;
+    border: 2px solid #000000;
+    box-shadow: 0 0 15px #000000;
+    text-align: center;
+}
+
+.tabela th, .tabela td {
+    border: 1px solid #000000;
+    padding: 10px;
+}
+
+.tabela th {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.tabela tr:nth-child(even) {
+    background-color: #d8d0d0;
+}
+
+.tabela tr:hover {
+    background-color: #a5afad;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 120px);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.formulario form {
+    background-color: #b9afaf;
+    border: 2px solid #000000;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px #000000;
+    width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea,
+.formulario button {
+    width: 100%;
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+    padding: 8px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 16px;
+    outline: none;
+}
+
+.formulario button {
+    background-color: #000000;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.formulario button:hover {
+    background-color: #000000;
+    box-shadow: 0 0 10px #000000;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    border-top: 2px solid #000000;
+    background: #d6d0d0;
+    color: #000000;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+.cursor {
+    animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.btn-editar {
+    color: #6b7b8f;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn-excluir {
+    color: #443333;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.botoes-lado {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.botoes-lado button,
+.botoes-lado a {
+    padding: 10px 25px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-confirmar {
+    background-color: #705757;
+    color: white;
+}
+
+.btn-confirmar:hover {
+    background-color: #533e3e;
+}
+
+.btn-cancelar {
+    background-color: #78888f;
+    color: rgb(255, 255, 255);
+    border: 2px solid #ccc;
+}
+
+.btn-cancelar:hover {
+    background-color: #e6e6e6;
+}
+

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<header><h2>Cadastro de Mídia <span class="cursor">_</span></h2></header>
+
+<div class="formulario">
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Salvar</button>
+</form> </div>
+
+<header><p><a href="{% url 'listagem_midias' %}">Voltar</a> </p></header>
+{% endblock %}
